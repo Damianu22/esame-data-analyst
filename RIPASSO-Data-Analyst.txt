@@ -1,0 +1,243 @@
+=========================================================
+  RIPASSO ESAME DATA ANALYST - Parte 1 (Risposta Multipla)
+  Esame: martedi' 9 giugno - su Microsoft Teams
+=========================================================
+
+COME USARLO
+  - Sezione 1 = le trappole che hai gia' sbagliato. Parti da qui.
+  - Sezioni 2-6 = ripasso per argomento.
+  - In fondo = SCANSIONE FINALE da rileggere 10 minuti prima.
+
+
+#########################################################
+  1) LE 11 TRAPPOLE DA SAPERE A MEMORIA   (priorita' MAX)
+#########################################################
+
+REGOLA D'ORO ->  "il confine e' ESCLUSO"
+   range(a, b) e lo slicing [a:b] arrivano fino a b-1 (b ESCLUSO).
+   Vale per stringhe, liste e .iloc.
+
+  1.  //  = divisione INTERA:   9 // 4 = 2     (invece 9 / 4 = 2.25)
+  2.  range(0, 20, 5) -> 0,5,10,15 = 4 valori  (20 escluso)
+  3.  'PYTHON'[1:4] -> 'YTH'   (indici 1,2,3; il 4 e' escluso)
+  4.  axis=0 = COLONNE (in giu')   |   axis=1 = RIGHE (di lato)
+  5.  set elimina i duplicati:  {1,2,2,3,3,3} -> {1,2,3}  (len = 3)
+  6.  d['assente'] -> KeyError    |    d.get('assente') -> None
+  7.  plt.hist = istogramma | plt.bar = barre | plt.scatter = punti
+  8.  fig, ax = plt.subplots()  -> crea figura + assi (interfaccia OOP)
+  9.  bool(0) = False    (sono "falsy": 0, '', [], None)
+ 10.  ordinare:  df.sort_values('col', ascending=False)
+ 11.  .loc = etichette (nomi) | .iloc = posizioni (numeri)
+      merge how='left' = tieni TUTTE le righe del df di sinistra
+
+CONSIGLIO: sulle domande di calcolo (//, range, slicing) FERMATI
+5 secondi e contale a mano. E' li' che hai perso piu' punti.
+
+
+#########################################################
+  2) PYTHON BASE
+#########################################################
+
+OPERATORI
+   /     divisione, sempre float:     7 / 2  = 3.5
+   //    divisione intera:            7 // 2 = 3
+   %     resto (modulo):              7 % 2  = 1
+   **    potenza:                     2 ** 3 = 8
+   == != < > <= >=   confronti
+   and  or  not  in  logici
+
+TIPI e CAST
+   int 42 | float 3.14 | str 'ciao' | bool True/False
+   int('5') -> 5 | str(5) -> '5' | float('2.5') -> 2.5
+
+STRUTTURE DATI      sintassi    mutabile  ordinata  duplicati
+   list             [1,2,3]      si        si        si
+   tuple            (1,2,3)      NO        si        si
+   set              {1,2,3}      si        NO        NO
+   dict             {'a':1}      si        si        chiavi uniche
+
+   - tuple IMMUTABILE: t[0]=5 da' errore, ma t+(4,) crea una nuova tupla
+   - set: niente duplicati, non ordinato
+   - dict.get(k, default) NON da' errore se la chiave manca
+
+SLICING (liste e stringhe)
+   l[1:4]   indici 1,2,3   (il 4 escluso)
+   l[::2]   uno ogni due
+   l[-1]    ultimo elemento
+
+CICLI / CONTROLLO
+   for i in range(0, 10, 2):   ->  0,2,4,6,8
+   while condizione:    break / continue
+   if / elif / else
+
+FUNZIONI
+   def f(x, y=10): return x + y      # y default 10  ->  f(5) = 15
+   quadrato = lambda x: x**2         # funzione anonima
+   [x**2 for x in range(4)]          # comprehension -> [0,1,4,9]
+
+FALSY (bool = False): 0, 0.0, '', [], {}, None
+
+
+#########################################################
+  3) PANDAS
+#########################################################
+import pandas as pd
+
+LEGGERE / SCRIVERE
+   df = pd.read_csv('file.csv')
+   df = pd.read_csv('file.csv', sep=';')     # separatore ;
+   df = pd.read_excel('file.xlsx')
+   df.to_csv('out.csv', index=False)
+
+GUARDARE I DATI
+   df.head(n)        prime n righe (default 5)
+   df.tail(n)        ultime n righe
+   df.shape          tupla (righe, colonne)
+   df.info()         tipi, valori non-null, memoria
+   df.describe()     statistiche (solo colonne numeriche)
+   df.columns        nomi delle colonne
+   df['c'].value_counts()   frequenza di ogni valore
+   df.isnull().sum()        quanti NaN per colonna
+
+SELEZIONE
+   df['col']          una colonna  -> Series
+   df[['c1','c2']]    piu' colonne -> DataFrame
+   df.loc[3, 'nome']  per ETICHETTA (riga indice 3, colonna 'nome')
+   df.iloc[0, 1]      per POSIZIONE (prima riga, seconda colonna)
+   df.iloc[2:5]       posizioni 2,3,4 (la 5 esclusa = 3 righe)
+
+FILTRARE  (usa & e | con le PARENTESI, non and/or)
+   df[df['eta'] > 30]
+   df[(df['eta'] > 30) & (df['citta'] == 'Roma')]
+
+COLONNE / ORDINAMENTO
+   df['totale'] = df['prezzo'] * df['quantita']
+   df.rename(columns={'vecchio':'nuovo'})
+   df.drop(columns=['c'])
+   df.sort_values('prezzo', ascending=False)
+   df.drop_duplicates()      rimuove le righe duplicate
+
+VALORI MANCANTI (NaN)
+   df.dropna()                      elimina righe con almeno un NaN
+   df['c'].fillna(df['c'].mean())   sostituisce NaN con la media
+
+RAGGRUPPARE
+   df.groupby('categoria')['vendite'].sum()
+   df.groupby('cat')['v'].agg(['mean','sum','count'])
+
+UNIRE
+   pd.merge(a, b, on='id', how='inner')   solo id in ENTRAMBI
+                              how='left'   tutte le righe di a
+                              how='right'  tutte le righe di b
+                              how='outer'  tutte
+   pd.concat([d1, d2])        IMPILA (accoda le righe)
+
+
+#########################################################
+  4) NUMPY
+#########################################################
+import numpy as np
+
+CREARE
+   np.array([1,2,3])     da lista
+   np.zeros((2,3))       array 2x3 di zeri
+   np.ones((2,3))        array 2x3 di uni
+   np.eye(3)             matrice identita' 3x3
+   np.arange(0,10,2)     0,2,4,6,8  (10 escluso)
+   np.linspace(0,1,5)    5 valori da 0 a 1 (estremi inclusi)
+
+PROPRIETA'
+   arr.shape   forma (righe, colonne)
+   arr.size    numero totale di elementi  (shape (4,5) -> 20)
+   arr.ndim    numero di dimensioni
+
+AGGREGAZIONI con axis
+   axis=0  ->  lungo le COLONNE (un risultato per colonna)
+   axis=1  ->  lungo le RIGHE   (un risultato per riga)
+   np.sum / np.mean / np.max / np.min / np.std
+
+VETTORIZZAZIONE  (operazioni su tutto l'array, niente for)
+   np.array([1,2,3]) * 2  ->  [2,4,6]
+
+
+#########################################################
+  5) MATPLOTLIB
+#########################################################
+import matplotlib.pyplot as plt
+
+DUE INTERFACCE
+   pyplot (veloce):  plt.plot(x,y); plt.title('t'); plt.show()
+   OOP (consigliata): fig, ax = plt.subplots(); ax.plot(x,y)
+
+TIPI DI GRAFICO
+   plt.plot(x,y)            linea
+   plt.bar(x,h)             barre verticali (categorie)
+   plt.barh(y,w)            barre orizzontali
+   plt.scatter(x,y)         punti (dispersione)
+   plt.hist(dati,bins=20)   ISTOGRAMMA (distribuzione in intervalli)
+   plt.boxplot(dati)        box plot
+   plt.pie(valori)          torta
+
+PERSONALIZZARE / SALVARE
+   plt.xlabel('x')  plt.ylabel('y')  plt.legend()  plt.grid(True)
+   plt.savefig('grafico.png')   salva su file
+   plt.show()                   mostra a schermo
+
+RICORDA:  bar = categorie gia' definite  |  hist = conta in bins
+
+
+#########################################################
+  6) SCIKIT-LEARN  (Machine Learning)
+#########################################################
+
+FLUSSO STANDARD
+   1) X = df.drop('target', axis=1)   ;   y = df['target']
+   2) X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=42)    # 20% in test
+   3) scaler.fit_transform(X_train)   # FIT SOLO SUL TRAIN
+      scaler.transform(X_test)        # solo transform sul test
+      (fit sul test = DATA LEAKAGE, errore grave)
+   4) model.fit(X_train, y_train)     # addestra
+   5) y_pred = model.predict(X_test)  # previsioni
+   6) accuracy_score(y_test, y_pred)  # valuta
+
+TIPI DI APPRENDIMENTO
+   classificazione (classi)    -> LogisticRegression, RandomForest
+   regressione (numeri)        -> LinearRegression
+   clustering (senza target)   -> KMeans
+   riduzione dimensioni        -> PCA, t-SNE
+
+METRICHE
+   Accuracy  = corretti / totali
+   Precision = TP/(TP+FP)     Recall = TP/(TP+FN)
+   R2        = varianza spiegata (0-1)
+   RMSE/MAE  = errore (regressione)
+
+OVERFITTING:  train ALTA, test BASSA   (ha imparato a memoria)
+UNDERFITTING: train e test ENTRAMBE basse (modello troppo semplice)
+
+StandardScaler -> media 0, dev.std 1   |   MinMaxScaler -> [0,1]
+
+
+#########################################################
+  SCANSIONE FINALE  (rileggi 10 minuti prima dell'esame)
+#########################################################
+
+  [ ] confine ESCLUSO:  range(a,b) e [a:b] -> fino a b-1
+  [ ] //  intera  |  /  float  |  %  resto  |  **  potenza
+  [ ] axis=0 colonne  |  axis=1 righe
+  [ ] set deduplica  |  tuple immutabile
+  [ ] d['x'] assente -> KeyError  |  d.get -> None
+  [ ] hist = istogramma  |  bar = barre  |  scatter = punti
+  [ ] fig, ax = plt.subplots()  (OOP)
+  [ ] bool(0) = False
+  [ ] .loc etichette  |  .iloc posizioni
+  [ ] merge: inner=match, left=sinistra, right=destra, outer=tutto
+  [ ] fit SOLO sul train  (data leakage)
+  [ ] overfit = train alta/test bassa  |  underfit = entrambe basse
+  [ ] filtri pandas:  & e |  con le PARENTESI
+
+  -> All'esame tieni il FORMULARIO aperto. Leggi tutta la domanda.
+     Sulle domande di calcolo, conta a mano.
+
+  In bocca al lupo!

@@ -1,0 +1,7 @@
+*.zip
+*.csv
+*.xlsx
+*.xls
+*.ipynb
+__pycache__/
+.DS_Store
